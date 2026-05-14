@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Travel Inquiry",
+      "description": "Online consultation request for travel",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Customer name" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "destination": { "type": "string", "description": "Travel destination" },
+        "period": { "type": "string", "description": "Travel period" },
+        "departure": { "type": "string", "description": "Departure location" },
+        "peopleCount": { "type": "number", "description": "Number of people" },
+        "budget": { "type": "string", "description": "Travel budget" },
+        "content": { "type": "string", "description": "Additional details" },
+        "status": { "type": "string", "enum": ["new", "consulting", "reserved", "completed"], "description": "Status of the inquiry" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission time" }
+      },
+      "required": ["name", "phone", "destination", "status", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Visit Appointment",
+      "description": "Offline visit reservation",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Customer name" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "date": { "type": "string", "description": "Visit date (YYYY-MM-DD)" },
+        "time": { "type": "string", "description": "Visit time" },
+        "content": { "type": "string", "description": "Consultation topic" },
+        "status": { "type": "string", "enum": ["new", "consulting", "reserved", "completed"], "description": "Status of the appointment" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission time" }
+      },
+      "required": ["name", "phone", "date", "time", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "inquiries": {
+      "schema": "Inquiry",
+      "description": "Collection of travel inquiries"
+    },
+    "appointments": {
+      "schema": "Appointment",
+      "description": "Collection of visit appointments"
+    }
+  }
+}
